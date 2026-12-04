@@ -131,12 +131,12 @@ plt.tight_layout()
 plt.show()
 ```
 which gives us:
-![](/assets/imgs/gapvextrap.png)
+![Extrapolated band gap vs. number of omitted GW calculations: the higher-order fit stays near 2.662 eV up to 2 omitted points, while both linear fits sit higher, between 2.666 and 2.673 eV, and drift upward](/assets/imgs/gapvextrap.png)
 
 
 We see how the band gap converges much earlier to a tolerance that iscomparable to both linear extrapolations. More importantly, we can omit up to 4 of the above most expensive GW calculations (with the highest planewave counts) and still get a very converged value for the band gap (which is already ~2 orders of magnitude more accurate than the intrinsic error of the GW method compared to experiment). The fact that all three extrapolations yield different final answers can be quantified with fit uncertainties. But the effort is likely not worth it (unless to prove a point) since the error between GW and experimental values is already ~0.1-0.2 eV typically, orders of magnitude higher than the extrapolation error.
 
-# Conclusions:
+## Conclusions:
 
 1. We can save huge amounts of computational resources by doing GW calculations with smaller planewave counts if we extrapolate using higher-order asymptotic expressions for the extrapolated quantity (here, the band gap).
 2. Using high-order asymptotics removes the need to hand-pick data points which have linear behaviour (although this can probably be taken care of robust linear regression).
@@ -192,7 +192,7 @@ plt.show()
 ```
 EDIT 1 (15-May-2022): The work referenced by [JK2014](#references) which is listed as unpublished in their bibliography (at least in the version of the paper I have access to) has been included in the references [AG2014](#references) since there are a few nice plots there for extrapolation including higher-order terms (figures 1, 2, 3). It also has a full exposition of the physics that leads to the asymptotic expansion, although this is much more involved than just a quick fun blog post on extrapolation effects.
 
-# References:
+## References:
 [MDB2019](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.99.125128)
 
 [JK2014](https://journals.aps.org/prb/abstract/10.1103/PhysRevB.90.075125)

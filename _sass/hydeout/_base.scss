@@ -50,6 +50,13 @@ a {
   }
 }
 
+// Links inside running text need more than colour to stand out (WCAG 1.4.1)
+p a,
+li > a,
+td a {
+  text-decoration: underline;
+}
+
 img {
   border-radius: 5px;
   display: block;

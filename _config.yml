@@ -5,7 +5,7 @@ highlighter:      rouge
 
 # Setup
 title:            Anubhab Haldar
-tagline:          'Personal Website and Findings Dump'
+tagline:          'Computational materials science, numerical methods, and machine learning'
 description:      'Researching what happens when taking computational materials science, applied mathematics, and machine learning, and putting them together.'
 url:              https://chronum94.github.io
 baseurl:          ''
@@ -17,7 +17,11 @@ baseurl:          ''
 
 author:
   name:           'Anubhab Haldar'
-#   url:            https://twitter.com/fongandrewc
+
+# Profile links. Each renders a sidebar icon + About link only when set.
+scholar_url:      'https://scholar.google.com/citations?user=bOoN6goAAAAJ&hl=en'
+orcid_url:        'https://orcid.org/0000-0002-2308-7415'
+linkedin_url:     'https://www.linkedin.com/in/anubhabhaldar/'
 
 paginate:         5
 # paginate_path:    '/page:num'
@@ -29,12 +33,15 @@ plugins:
   - jekyll-paginate
   - jekyll-include-cache
   - jemoji
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 exclude:
   - Gemfile
   - Gemfile.lock
   - Makefile
   - README.md
+  - jekyll-theme-hydeout.gemspec
   - .gitignore
 
 permalink:        /:year/:month/:day/:title.html
@@ -55,14 +62,3 @@ sidebar_home_link:  true
                                 # page. If you change your paginate_path,
                                 # set this to the root of the paginate_path
                                 # to enable a separate blog link.
-
-# disqus:
-#   shortname:      hydeout
-
-google_analytics: UA-100461102-1
-
-# Used for Hydeout's own Github page. Feel free to remove for your
-# own fork.
-hydeout:
-  version:          5.0.2
-  repo:             https://github.com/fongandrew/hydeout

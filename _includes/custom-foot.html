@@ -18,3 +18,9 @@
     show();
   })();
 </script>
+<script>
+  // Let keyboard users scroll code blocks that overflow sideways.
+  document.querySelectorAll("pre").forEach(function (p) {
+    if (p.scrollWidth > p.clientWidth) p.tabIndex = 0;
+  });
+</script>

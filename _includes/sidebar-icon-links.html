@@ -1,14 +1,35 @@
-<nav id="sidebar-icon-links">
-  {% if site.hydeout.repo %}
-    <a id="github-link"
-       class="icon" title="Github Project" aria-label="Github Project"
-       href="{{ site.hydeout.repo }}">
-      {% include svg/github.svg %}
+<nav id="sidebar-icon-links" aria-label="Profiles and feeds">
+  <a id="github-link"
+     class="icon" title="GitHub" aria-label="GitHub"
+     href="https://github.com/Chronum94"
+     target="_blank" rel="noopener noreferrer">
+    {% include svg/github.svg %}
+  </a>
+
+  {% if site.scholar_url %}
+    <a id="scholar-link"
+       class="icon" title="Google Scholar" aria-label="Google Scholar"
+       href="{{ site.scholar_url }}"
+       target="_blank" rel="noopener noreferrer">
+      {% include svg/scholar.svg %}
     </a>
-    <a id="github-download-link"
-       class="icon" title="Download" aria-label="Download"
-       href="{{ site.hydeout.repo }}/archive/v{{ site.hydeout.version }}.zip">
-      {% include svg/download.svg %}
+  {% endif %}
+
+  {% if site.orcid_url %}
+    <a id="orcid-link"
+       class="icon" title="ORCID" aria-label="ORCID"
+       href="{{ site.orcid_url }}"
+       target="_blank" rel="noopener noreferrer">
+      {% include svg/orcid.svg %}
+    </a>
+  {% endif %}
+
+  {% if site.linkedin_url %}
+    <a id="linkedin-link"
+       class="icon" title="LinkedIn" aria-label="LinkedIn"
+       href="{{ site.linkedin_url }}"
+       target="_blank" rel="noopener noreferrer">
+      {% include svg/linkedin.svg %}
     </a>
   {% endif %}
 

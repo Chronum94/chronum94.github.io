@@ -8,11 +8,10 @@ category:
 tags:
   - Machine learned interatomic potentials
   - apax
-  - 
   - Optimization
 ---
 
-# How much data do we need to stabilize an MLIP?
+## How much data do we need to stabilize an MLIP?
 
 Machine learned interatomic potentials have become are now frontline tools in materials science, and are used for a variety of statistical (and otherwise) sampling tasks. However, unlike a potential with a closed form expression for energies/forces/stresses, MLIPs do not usually have a repulsive core potential when two atoms approach each other.
 
@@ -98,9 +97,9 @@ plt.savefig(out, dpi=150)
 print("wrote", out)
 ```
 
-# What happens?
+## What happens?
 
-![](/assets/imgs/approach_energies_apax.png)
+![Energy vs. distance for eight atom pairs with no repulsion term: the curves are not monotonic, and the C0-C1 and O6-H8 curves turn downward below about 0.3 Å](/assets/imgs/approach_energies_apax.png)
 
 Tragedy has struck quite immediately. The approach energy curves are not monotonic, they don't diverge to +infinity at 0, turn downwards near 0, all of the things we would like to not have, regardless of the _quantitative_ correctness of the trained potential.
 
@@ -108,19 +107,19 @@ At some level, this is not unexpected. So we turn on repulsion and retrain. We t
 
 What about when we add the standard ZBL that Apax has?
 
-![](/assets/imgs/approach_energies_apax_zbl35.png)
+![Same curves with ZBL repulsion: steeper walls at short range, but the C1-O6 and hydrogen curves still have kinks and a shallow dip around 0.6 Å](/assets/imgs/approach_energies_apax_zbl35.png)
 
 _Slightly_ better but it's really not good. The O6-H8 curve is better, but C1-H7 has a spurious minimum at ~0.6 angstrom. You may think this isn't all _that_ bad. But I've see much worse (it depends a bit randomly on initialization, seed, etc). So I reduce the basis function count to 8 (just any change to get something interesting to happen).
 
-![](/assets/imgs/approach_energies_apax_zbl35_b8.png)
+![ZBL with 8 basis functions: every C-H curve peaks near 0.5 Å and then falls sharply at shorter distances](/assets/imgs/approach_energies_apax_zbl35_b8.png)
 
 This is **bad**. All of the hydrogen-containing curves are now garbage. What about 24 basis functions?
 
-![](/assets/imgs/approach_energies_apax_zbl35_b24.png)
+![ZBL with 24 basis functions: the curves rise at short range but show spurious shallow minima and plateaus between 0.3 and 0.8 Å](/assets/imgs/approach_energies_apax_zbl35_b24.png)
 
 Spurious minima, all the bads.
 
-# What changes do we make to "fix" this?
+## What changes do we make to "fix" this?
 
 I put fix in quotes since it's not a _rigorous_ fix that is mathematically provable to always be correct. This is more of an empirical fix that we hope will work the overwhelming majority of the time.
 
@@ -128,7 +127,7 @@ The first thing that comes to mind from a stereotypical physicist perspective (a
 
 So we implement it, and because this is more of a leisurely activity and not rigorous experimentation, I also ramp up the empirical ZBL repulsion's 'repulsion scale', which is essentially a trainable fudge-prefactor. It was initialized at 0.1 for the above runs, I initialize it to 1.0. I've sometimes had bad luck in terms of training stability with this, but I'll try to systematically reproduce that and talk about it at a later date.
 
-![](/assets/imgs/approach_energies_apax_swish_rs1.png)
+![Bounded readout with ZBL repulsion scale 1.0: all eight curves rise monotonically as the atoms approach](/assets/imgs/approach_energies_apax_swish_rs1.png)
 
 Finally some good monotonic repulsion.
 

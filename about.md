@@ -1,24 +1,39 @@
 ---
 layout: page
-title: About Me
+title: About
 sidebar_link: true
 ---
 
-I am a research engineer working on computational and surrogate methods in atomistic materials simulation. Since computational materials is a huge field, I will also dabble in nearby technical areas.
+I'm a research engineer working on computational and surrogate methods for
+atomistic materials simulation. I use density functional theory and
+machine-learned surrogate models to study atomistic-scale systems, with a
+recurring emphasis on getting useful answers using far fewer computational
+resources than is usually assumed necessary.
 
-My work uses density functional theory and general atomistic surrogate modeling methods to try and find out whatever we may want to find out about atomistic-scale systems with a focus on using smaller resource amounts than is assumed to be necessary.
+Computational materials is a broad field, so I also wander into neighbouring
+technical areas: numerical methods, optimization, and high-performance
+computing.
 
-# Education
+## Research interests
 
-## PhD, Electrical and Computer Engineering (2017 - 2023)
-Boston University
+* Machine-learned interatomic potentials — stability, data efficiency, and close-approach behaviour
+* Electronic structure theory (DFT, GW) and its surrogate acceleration
+* Numerical methods — optimization, root-finding, linear algebra, Monte Carlo
 
-## BS, Physics (2014 - 2017)
-UMass Amherst
+## Education
 
+* **PhD, Electrical & Computer Engineering** — Boston University (2017–2023)
+* **BS, Physics** — UMass Amherst (2014–2017)
 
-# Skills (approximately from most general to most specific)
-* Machine learning, numerical methods (root-finding, optimization, linear algebra, Monte Carlo methods), software development
-* Gradient-based optimization - Unconstrained smooth optimization
-* Physics modeling - Moderately complex physical systems short of multiphysics
-* Electronic structure theory - GPAW, Vasp, Abinit, Quantum Espresso codes
+## Tools
+
+Electronic structure codes: GPAW, VASP, ABINIT, Quantum ESPRESSO. General:
+the Python scientific stack, gradient-based optimization, and software
+development.
+
+## Elsewhere
+
+* [GitHub](https://github.com/Chronum94){% if site.scholar_url %}
+* [Google Scholar]({{ site.scholar_url }}){% endif %}{% if site.orcid_url %}
+* [ORCID]({{ site.orcid_url }}){% endif %}{% if site.linkedin_url %}
+* [LinkedIn]({{ site.linkedin_url }}){% endif %}
