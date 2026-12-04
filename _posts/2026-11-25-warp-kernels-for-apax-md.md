@@ -20,6 +20,72 @@ This is a long technical record of a few sessions spent making MD with <a href="
 
 <!--more-->
 
+# Edit, 2026-12-03: cost at each stage
+
+Cost in **microseconds per atom per MD step** (µs/atom-step). Lower is better. A dash means we did not measure it. Repeats vary by about 1-4 %, so small steps between rows are within noise.
+
+**L40S, 6 Å model with a 128-128 readout, scrambled atom order:**
+
+| stage (each row adds to the one above) | 3.9k atoms | 17.9k | 104k |
+|---|---|---|---|
+| original apax (TF32 matmuls) | 0.534 | 0.639 | - |
+| Warp moments, pull gradient, fused NLH, ALCHEMI list (through E13)* | 0.185 | 0.155 | 0.239 |
+| + Warp contractions (E15) | 0.152 | 0.099 | 0.141 |
+| + Morton sorting at each rebuild (E14) | 0.148 | 0.087 | 0.125 |
+| + cached reverse-pair map (E16) | 0.140 | 0.081 | 0.123 |
+| + whole pair array passed to Warp (E19) | 0.139 | 0.078 | 0.120 |
+| + fused pair vectors (E21) | 0.132 | 0.074 | 0.098 |
+| + thermostat inverse masses (E23) | 0.128 | 0.074 | 0.098 |
+| + refitted thread split (E24) | 0.123 | 0.074 | - |
+| + split backward contractions (E25) | 0.120 | 0.073 | 0.097 |
+
+\* The 3.9k number in this row used the ordered starting structure; the other two used scrambled order.
+
+**L40S, later changes, ordered atoms (copies of the 3.9k box).** Do not subtract these from the table above: the atom order is different, and E30 is already included.
+
+| stage | 3.9k atoms | 15.4k | 30.9k | 104k |
+|---|---|---|---|---|
+| 6 Å, 128-128: peeled loop, no unrolling (E31) | 0.115 | 0.073 | - | 0.096 |
+| 6 Å, 128-128: + loop unrolled 2× (E31) | 0.112 | 0.073 | 0.075 | 0.093 |
+| 6 Å, 128-128: + L2 blocking (E32; switches itself on only at large N) | 0.112 | 0.073 | 0.075 | 0.085 |
+| 6 Å, 64-64 readout, retrained, no blocking | 0.106 | 0.068 | 0.070 | 0.085 |
+| 5 Å, smaller descriptor, 64-64 readout, retrained, no blocking | 0.084 | 0.045 | 0.041 | 0.051 |
+| same 5 Å model + L2 blocking (automatic size) | 0.084 | 0.045 | 0.041 | 0.049 |
+
+The last three rows are **different trained models**, so their gains are not pure code speedups. The 5 Å model uses 16 Bessel functions, 8 radial and 4 tensor channels. Validation errors (48 structures):
+
+| model | energy MAE | force MAE (eV/Å) |
+|---|---|---|
+| 6 Å, 128-128 | 0.189 | 0.0605 |
+| 6 Å, 64-64 | 0.196 | 0.0535 |
+| 5 Å, 64-64 | 0.196 | 0.0582 |
+
+These say nothing yet about liquid structure or diffusion, which a shorter cutoff could affect.
+
+**Other GPUs, 6 Å 128-128 model, scrambled atom order:**
+
+| GPU and stage | 3.9k atoms | 17.9k | 104k |
+|---|---|---|---|
+| RTX PRO 6000: original apax | 0.359 | 0.325 | 0.345 |
+| RTX PRO 6000: all-JAX path, fp32 | 0.350 | 0.288 | 0.307 |
+| RTX PRO 6000: Warp path (through E25) | 0.105 | 0.054 | 0.052 |
+| RTX PRO 6000: + pair-centric list, loop peel, unroll (E30, E31) | 0.100 | 0.050 | 0.050 |
+| H200: original apax | 0.452 | 0.295 | 0.273 |
+| H200: all-JAX path, fp32 | 0.440 | 0.298 | 0.284 |
+| H200: Warp path (through E31) | 0.130 | 0.084 | 0.071 |
+
+**L40S, 5 Å model, several MD runs sharing one GPU through MPS (cost over all runs together):**
+
+| atoms per process | 1 process | 2 | 4 |
+|---|---|---|---|
+| 3,861 | 0.085 | 0.058 | 0.045 |
+| 7,722 | 0.060 | 0.046 | 0.042 |
+| 15,444 | 0.046 | 0.040 | 0.042 |
+
+The lowest cost so far is about **0.040 µs/atom-step** (two 15.4k-atom runs on one L40S, 5 Å model). One run alone reaches 0.041 at 30.9k atoms.
+
+The rest of this post is as first published on 2026-11-25 and covers changes up to E25.
+
 # The short version
 
 Steps per second for NVT MD with one model (details below), with atom indices scrambled the way they end up after a long run. "Original" is the apax branch we started from, with its default TF32 matmuls; everything else uses full fp32 matmuls.
