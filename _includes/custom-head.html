@@ -1,1 +1,14 @@
 <!-- Additional head bits without overriding original head -->
+<link rel="stylesheet" href="{{ '/assets/css/dark.css' | relative_url }}">
+<script>
+  // Apply the saved light/dark choice before the page draws (no white flash).
+  // With no saved choice, follow the reader's system setting.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (!t) {
+      t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>

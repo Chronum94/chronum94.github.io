@@ -1,1 +1,20 @@
 <!-- Optional footer content -->
+<button class="theme-toggle" type="button" aria-label="Switch between light and dark mode"></button>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.querySelector(".theme-toggle");
+    function show() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      btn.textContent = dark ? "☀" : "☾"; // sun in dark mode, moon in light mode
+      btn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    }
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      show();
+    });
+    show();
+  })();
+</script>
